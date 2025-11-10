@@ -1,15 +1,17 @@
 import React from "react";
 import type { PropertyProps } from "@/interfaces";
+import Image from "next/image";
 
 const PropertyCard: React.FC<{ property: PropertyProps }> = ({ property }) => {
   return (
     <article className="bg-white rounded-lg shadow-sm overflow-hidden">
       <div className="h-48 w-full relative">
-        <img
+        <Image
           src={property.image}
           alt={property.name}
           className="object-cover w-full h-full"
           loading="lazy"
+          fill
         />
       </div>
       <div className="p-4">

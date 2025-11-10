@@ -4,7 +4,7 @@ const PropertyDetail: React.FC<{ property: PropertyProps }> = ({
   property,
 }) => {
   return (
-    <div className="container mx-auto p-6">
+    <div className="container p-6 m-auto w-[90%]">
       <h1 className="text-4xl font-bold">{property.name}</h1>
       <div className="flex items-center space-x-2 mt-2">
         <span className="text-yellow-500">{property.rating} stars</span>

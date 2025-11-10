@@ -1,7 +1,11 @@
 import React from "react";
 import Image from "next/image";
 import { ImagesProp } from "@/interfaces";
-import { PROPERTYLISTINGSAMPLE } from "@/constants";
+//import { PROPERTYLISTINGSAMPLE } from "@/constants";
+import { useState } from "react";
+import { useEffect } from "react";
+import { PropertyProps } from "@/interfaces";
+import axios from "axios";
 
 const Header: React.FC<ImagesProp> = ({ logo, alt }) => {
   const options = [
@@ -12,6 +16,26 @@ const Header: React.FC<ImagesProp> = ({ logo, alt }) => {
   const scrollBar = {
     scrollbars: "none",
   };
+  const [properties, setProperties] = useState<PropertyProps[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const response = await axios.get(
+          `${process.env.NEXT_PUBLIC_API_BASE_URL}/properties`
+        );
+        setProperties(response.data);
+        console.log(response);
+      } catch (error) {
+        console.error("Error fetching properties:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, []);
   return (
     <header className="bg-white shadow-sm sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,7 +106,7 @@ const Header: React.FC<ImagesProp> = ({ logo, alt }) => {
           msOverflowStyle: "none",
         }}
       >
-        {PROPERTYLISTINGSAMPLE.map((property, index) => (
+        {properties.map((property, index) => (
           <div key={index} className="flex items-center gap-8">
             {property.category.map((cat, i) => (
               <div
